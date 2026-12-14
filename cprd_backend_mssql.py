@@ -64,7 +64,7 @@ class CPRDMSSQLBackend(SQLBackend):
                 ELSE 'unknown'
             END AS sex,
             {_cprd_date('cprd_ddate')} AS date_of_death
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE acceptable = 1
     """)
 
@@ -74,11 +74,10 @@ class CPRDMSSQLBackend(SQLBackend):
             {_cprd_date('p.regstartdate')} AS start_date,
             {_cprd_date('p.regenddate')} AS end_date,
             CAST(p.pracid AS INT) AS practice_pseudo_id,
-            CAST(pr.region AS NVARCHAR(50)) AS practice_stp,
+            CAST(p.region AS NVARCHAR(50)) AS practice_stp,
             CAST(NULL AS NVARCHAR(50)) AS practice_nuts1_region_name,
             CAST(NULL AS DATE) AS practice_systmone_go_live_date
-        FROM Patient p
-        LEFT JOIN Practice pr ON p.pracid = pr.pracid
+        FROM data.Aurum_202509_Acceptable_Patient p
         -- Exclude patients CPRD flags as not research-acceptable, matching patients
         WHERE p.acceptable = 1
     """)
@@ -93,9 +92,9 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(o.consid AS BIGINT) AS consultation_id,
             CAST(o.staffid AS BIGINT) AS staffid,
             CAST(s.jobcatid AS INT) AS jobcatid
-        FROM Observation o
-        LEFT JOIN MedicalDictionary md ON o.medcodeid = md.medcodeid
-        LEFT JOIN Staff s ON o.staffid = s.staffid AND o.pracid = s.pracid
+        FROM data.Aurum_202509_Observation o
+        LEFT JOIN data.Aurum_202509_EMISMedicalDictionary md ON o.medcodeid = md.medcodeid
+        LEFT JOIN data.Staff s ON o.staffid = s.staffid AND o.pracid = s.pracid
     """)
 
     medications = QueryTable(f"""
@@ -103,8 +102,8 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(di.patid AS BIGINT) AS patient_id,
             {_cprd_date('di.issuedate')} AS date,
             CAST(pd.dmdid AS NVARCHAR(50)) AS dmd_code
-        FROM DrugIssue di
-        LEFT JOIN ProductDictionary pd ON di.prodcodeid = pd.prodcodeid
+        FROM data.Aurum_202509_DrugIssue di
+        LEFT JOIN data.Aurum_202509_EMISProductDictionary pd ON di.prodcodeid = pd.prodcodeid
     """)
 
     # ONS death data is not linked in CPRD — return empty table.
@@ -129,7 +128,7 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(NULL AS NVARCHAR(10)) AS cause_of_death_14,
             CAST(NULL AS NVARCHAR(10)) AS cause_of_death_15,
             CAST(NULL AS NVARCHAR(50)) AS place
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
 
@@ -150,9 +149,9 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(NULL AS NVARCHAR(10)) AS comparator,
             CAST(o.staffid AS BIGINT) AS staffid,
             CAST(s.jobcatid AS INT) AS jobcatid
-        FROM Observation o
-        LEFT JOIN MedicalDictionary md ON o.medcodeid = md.medcodeid
-        LEFT JOIN Staff s ON o.staffid = s.staffid AND o.pracid = s.pracid
+        FROM data.Aurum_202509_Observation o
+        LEFT JOIN data.Aurum_202509_EMISMedicalDictionary md ON o.medcodeid = md.medcodeid
+        LEFT JOIN data.Staff s ON o.staffid = s.staffid AND o.pracid = s.pracid
     """)
 
     # HES Admitted Patient Care: hospital + diagnosis + procedure + critical care tables.
@@ -216,7 +215,7 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(NULL AS BIT) AS care_home_requires_nursing,
             CAST(NULL AS BIT) AS care_home_does_not_require_nursing
         FROM patient_imdcomposite i
-        JOIN Patient p ON i.patid = p.patid AND i.pracid = p.pracid
+        JOIN data.Aurum_202509_Acceptable_Patient p ON i.patid = p.patid AND i.pracid = p.pracid
         LEFT JOIN patient_urbanrural u ON i.patid = u.patid AND i.pracid = u.pracid
     """)
 
@@ -251,7 +250,7 @@ class CPRDMSSQLBackend(SQLBackend):
             CAST(patid AS BIGINT) AS patient_id,
             CAST(NULL AS BIGINT) AS household_pseudo_id,
             CAST(NULL AS INT) AS household_size
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
 

@@ -42,7 +42,6 @@ antihypertensive_codes = codelist_from_csv(
 )
 
 dataset = create_dataset()
-dataset.configure_dummy_data(population_size=1000)
 
 # Population: registered with a practice on the index date
 registration = practice_registrations.for_patient_on(index_date)

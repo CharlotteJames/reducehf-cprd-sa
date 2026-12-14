@@ -75,7 +75,7 @@ class CPRDMSSQLPrimaryCareBackend(CPRDMSSQLBackend):
             CAST(NULL AS NVARCHAR(MAX)) AS all_procedures,
             CAST(NULL AS INT) AS days_in_critical_care,
             CAST(NULL AS NVARCHAR(10)) AS patient_classification
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
 
@@ -93,7 +93,7 @@ class CPRDMSSQLPrimaryCareBackend(CPRDMSSQLBackend):
             CAST(NULL AS BIT) AS care_home_is_potential_match,
             CAST(NULL AS BIT) AS care_home_requires_nursing,
             CAST(NULL AS BIT) AS care_home_does_not_require_nursing
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
 
@@ -101,7 +101,7 @@ class CPRDMSSQLPrimaryCareBackend(CPRDMSSQLBackend):
         SELECT
             CAST(patid AS BIGINT) AS patient_id,
             CAST(NULL AS NVARCHAR(10)) AS code
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
 
@@ -135,6 +135,6 @@ class CPRDMSSQLPrimaryCareBackend(CPRDMSSQLBackend):
             CAST(NULL AS NVARCHAR(10)) AS diagnosis_22,
             CAST(NULL AS NVARCHAR(10)) AS diagnosis_23,
             CAST(NULL AS NVARCHAR(10)) AS diagnosis_24
-        FROM Patient
+        FROM data.Aurum_202509_Acceptable_Patient
         WHERE 1 = 0
     """)
