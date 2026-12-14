@@ -221,6 +221,13 @@ def run_ehrql_command_in_subprocess(args, environ):
             "PYTHONHASHSEED": "0",
             # `pledge` requires this to be set
             "TMPDIR": tempfile.gettempdir(),
+            # Windows needs SYSTEMROOT in the environment, otherwise networking
+            # fails in the subprocess (WinError 10106)
+            **(
+                {"SYSTEMROOT": os.environ["SYSTEMROOT"]}
+                if "SYSTEMROOT" in os.environ
+                else {}
+            ),
         },
         text=True,
         capture_output=True,
